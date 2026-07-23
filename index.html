@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ISM Exam Prep</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23126a5a'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='25' font-weight='700' fill='white'%3EIS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="На главную">
+        <span class="brand-mark">IS</span>
+        <span><strong>ISM Prep</strong><small>24 July 2026</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#home" data-route="home"><span>⌂</span> Обзор</a>
+        <a href="#materials" data-route="materials"><span>▤</span> Материалы</a>
+        <a href="#flashcards" data-route="flashcards"><span>◇</span> Карточки</a>
+        <a href="#exam" data-route="exam"><span>◷</span> Mock exam</a>
+        <a href="#files" data-route="files"><span>↗</span> Все файлы</a>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="progress-label"><span>Подготовка</span><strong id="sidebarProgressText">0%</strong></div>
+        <div class="progress-track"><span id="sidebarProgressBar"></span></div>
+        <small id="sidebarProgressDetail">0 из 6 сессий</small>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Переключить тему">◐</button>
+        <button class="text-button" id="resetProgress" type="button">Сбросить прогресс</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" type="button" aria-label="Открыть меню">☰</button>
+        <label class="global-search">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Поиск по конспектам и карточкам…" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <span class="offline-badge">● Offline</span>
+      </header>
+
+      <main id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
